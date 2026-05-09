@@ -1,0 +1,2197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Mercado - Modo Avanzado | Luna y Paco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== Mini-utilidades estilo Tailwind (autocontenido, sin CDN) ===== */
+  *,*::before,*::after { box-sizing: border-box; }
+  html,body { margin: 0; padding: 0; }
+  /* Display */
+  .hidden { display: none !important; }
+  .block { display: block; }
+  .flex { display: flex; }
+  .grid { display: grid; }
+  .inline-flex { display: inline-flex; }
+  /* Flex */
+  .flex-col { flex-direction: column; }
+  .flex-1 { flex: 1 1 0%; }
+  .items-center { align-items: center; }
+  .items-start { align-items: flex-start; }
+  .justify-center { justify-content: center; }
+  .justify-between { justify-content: space-between; }
+  /* Grid */
+  .grid-cols-1 { grid-template-columns: repeat(1, minmax(0,1fr)); }
+  .grid-cols-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .grid-cols-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .grid-cols-4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .grid-cols-5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+  .grid-cols-6 { grid-template-columns: repeat(6, minmax(0,1fr)); }
+  /* Gaps */
+  .gap-1 { gap: 0.25rem; }
+  .gap-2 { gap: 0.5rem; }
+  .gap-3 { gap: 0.75rem; }
+  .gap-4 { gap: 1rem; }
+  .space-y-2 > * + * { margin-top: 0.5rem; }
+  .space-y-3 > * + * { margin-top: 0.75rem; }
+  /* Sizes */
+  .w-full { width: 100%; }
+  .w-16 { width: 4rem; }
+  .h-16 { height: 4rem; }
+  .min-h-screen { min-height: 100vh; }
+  .max-w-2xl { max-width: 42rem; }
+  .max-w-3xl { max-width: 48rem; }
+  .max-w-6xl { max-width: 72rem; }
+  .mx-auto { margin-left: auto; margin-right: auto; }
+  /* Margin */
+  .mb-1 { margin-bottom: 0.25rem; }
+  .mb-2 { margin-bottom: 0.5rem; }
+  .mb-3 { margin-bottom: 0.75rem; }
+  .mb-4 { margin-bottom: 1rem; }
+  .mb-5 { margin-bottom: 1.25rem; }
+  .mb-6 { margin-bottom: 1.5rem; }
+  .mt-1 { margin-top: 0.25rem; }
+  .mt-2 { margin-top: 0.5rem; }
+  .mt-3 { margin-top: 0.75rem; }
+  .mt-4 { margin-top: 1rem; }
+  /* Padding */
+  .p-3 { padding: 0.75rem; }
+  .p-4 { padding: 1rem; }
+  .p-5 { padding: 1.25rem; }
+  .p-6 { padding: 1.5rem; }
+  .p-8 { padding: 2rem; }
+  .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+  .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+  .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .px-8 { padding-left: 2rem; padding-right: 2rem; }
+  .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+  .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+  .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+  .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+  .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+  /* Typography */
+  .text-xs { font-size: 0.75rem; line-height: 1rem; }
+  .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+  .text-base { font-size: 1rem; line-height: 1.5rem; }
+  .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+  .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+  .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+  .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+  .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+  .text-5xl { font-size: 3rem; line-height: 1; }
+  .text-6xl { font-size: 3.75rem; line-height: 1; }
+  .text-7xl { font-size: 4.5rem; line-height: 1; }
+  .font-bold { font-weight: 700; }
+  .text-center { text-align: center; }
+  .text-white { color: #fff; }
+  .text-gray-500 { color: #6b7280; }
+  .text-gray-600 { color: #4b5563; }
+  .text-gray-700 { color: #374151; }
+  /* Borders */
+  .rounded-lg { border-radius: 0.5rem; }
+  .rounded-xl { border-radius: 0.75rem; }
+  .rounded-2xl { border-radius: 1rem; }
+  .rounded-full { border-radius: 9999px; }
+  .rounded-r-xl { border-top-right-radius: 0.75rem; border-bottom-right-radius: 0.75rem; }
+  .border-2 { border-width: 2px; border-style: solid; }
+  .border-l-4 { border-left-width: 4px; border-left-style: solid; }
+  .border-blue-200 { border-color: #bfdbfe; }
+  .border-blue-400 { border-color: #60a5fa; }
+  .border-green-200 { border-color: #bbf7d0; }
+  .border-green-400 { border-color: #4ade80; }
+  .border-purple-400 { border-color: #c084fc; }
+  .border-yellow-200 { border-color: #fef08a; }
+  .border-yellow-300 { border-color: #fde047; }
+  /* Colors background */
+  .bg-white { background-color: #fff; }
+  .bg-gray-200 { background-color: #e5e7eb; }
+  .bg-blue-50 { background-color: #eff6ff; }
+  .bg-blue-100 { background-color: #dbeafe; }
+  .bg-green-50 { background-color: #f0fdf4; }
+  .bg-green-100 { background-color: #dcfce7; }
+  .bg-green-200 { background-color: #bbf7d0; }
+  .bg-green-400 { background-color: #4ade80; }
+  .bg-green-500 { background-color: #22c55e; }
+  .bg-green-600 { background-color: #16a34a; }
+  .bg-emerald-500 { background-color: #10b981; }
+  .bg-yellow-50 { background-color: #fefce8; }
+  .bg-yellow-100 { background-color: #fef9c3; }
+  .bg-yellow-300 { background-color: #fde047; }
+  .bg-yellow-400 { background-color: #facc15; }
+  .bg-yellow-500 { background-color: #eab308; }
+  .bg-yellow-600 { background-color: #ca8a04; }
+  .bg-orange-50 { background-color: #fff7ed; }
+  .bg-orange-100 { background-color: #ffedd5; }
+  .bg-purple-50 { background-color: #faf5ff; }
+  .bg-purple-100 { background-color: #f3e8ff; }
+  .bg-pink-50 { background-color: #fdf2f8; }
+  .bg-pink-100 { background-color: #fce7f3; }
+  .bg-red-50 { background-color: #fef2f2; }
+  .bg-red-100 { background-color: #fee2e2; }
+  /* Hover variants */
+  .hover\:bg-yellow-400:hover { background-color: #facc15; }
+  .hover\:bg-green-100:hover { background-color: #dcfce7; }
+  /* Gradients */
+  .bg-gradient-to-r { background-image: linear-gradient(to right, var(--tw-from), var(--tw-to)); }
+  .bg-gradient-to-br { background-image: linear-gradient(to bottom right, var(--tw-from), var(--tw-to)); }
+  .from-yellow-50 { --tw-from: #fefce8; }
+  .from-yellow-100 { --tw-from: #fef9c3; }
+  .to-orange-50 { --tw-to: #fff7ed; }
+  .to-orange-100 { --tw-to: #ffedd5; }
+  /* Effects */
+  .opacity-50 { opacity: 0.5; }
+  .opacity-60 { opacity: 0.6; }
+  .opacity-70 { opacity: 0.7; }
+  .opacity-80 { opacity: 0.8; }
+  .opacity-90 { opacity: 0.9; }
+  .opacity-95 { opacity: 0.95; }
+  .grayscale { filter: grayscale(1); }
+  /* Position */
+  .relative { position: relative; }
+  .absolute { position: absolute; }
+  .sticky { position: sticky; }
+  .bottom-3 { bottom: 0.75rem; }
+  .z-10 { z-index: 10; }
+  /* Cursor */
+  .cursor-pointer { cursor: pointer; }
+  .cursor-not-allowed { cursor: not-allowed; }
+  .transition { transition: all 0.2s; }
+  /* Responsive */
+  @media (min-width: 768px) {
+    .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+    .md\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+    .md\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0,1fr)); }
+    .md\:p-6 { padding: 1.5rem; }
+    .md\:p-10 { padding: 2.5rem; }
+    .md\:p-12 { padding: 3rem; }
+    .md\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .md\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    .md\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+    .md\:text-6xl { font-size: 3.75rem; line-height: 1; }
+    .md\:text-base { font-size: 1rem; line-height: 1.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  }
+  /* ===== Estilos personalizados del juego ===== */
+  :root {
+    --fondo: #FFF6E0;
+    --primario: #FF6B6B;
+    --secundario: #4ECDC4;
+    --acento: #FFD93D;
+    --apoyo: #95E1D3;
+    --texto: #2D3142;
+    --suave: #FFFFFF;
+    --morado: #A78BFA;
+    --rosa: #F472B6;
+    --verde: #34D399;
+  }
+  * { font-family: 'Fredoka', 'Quicksand', sans-serif; }
+  body {
+    background: linear-gradient(135deg, #FFF6E0 0%, #FFE5B4 50%, #FFD2A8 100%);
+    min-height: 100vh;
+    color: var(--texto);
+    overflow-x: hidden;
+  }
+  .titulo-juego {
+    font-weight: 700;
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+  }
+  .btn-pop {
+    transition: all 0.2s cubic-bezier(.68,-0.55,.27,1.55);
+    box-shadow: 0 4px 0 rgba(0,0,0,0.15);
+  }
+  .btn-pop:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 6px 0 rgba(0,0,0,0.15); }
+  .btn-pop:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,0.15); }
+  .card-juego {
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    border: 4px solid white;
+  }
+  @keyframes bounce-in {
+    0% { transform: scale(0.3); opacity: 0; }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .bounce-in { animation: bounce-in 0.5s cubic-bezier(.68,-0.55,.27,1.55); }
+  @keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+  .pop-anim { animation: pop 0.4s ease-out; }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+  .shake { animation: shake 0.4s ease-in-out; }
+  @keyframes flotar {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .flotar { animation: flotar 3s ease-in-out infinite; }
+  @keyframes crecer-moneda {
+    0% { transform: scale(0.5) rotate(0deg); opacity: 0; }
+    100% { transform: scale(1.2) rotate(360deg); opacity: 1; }
+  }
+  .moneda-crece { animation: crecer-moneda 1s cubic-bezier(.5,1.6,.5,1); }
+  @keyframes planta-crecer {
+    0% { transform: scaleY(0); }
+    100% { transform: scaleY(1); }
+  }
+  .planta-crece { animation: planta-crecer 1.5s ease-out; transform-origin: bottom; }
+  .moneda-flotante {
+    position: fixed;
+    font-size: 32px;
+    pointer-events: none;
+    z-index: 1000;
+    animation: subir-moneda 1.5s ease-out forwards;
+  }
+  @keyframes subir-moneda {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+  }
+  .toast-logro {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translate(-50%, 200%);
+    background: linear-gradient(135deg, #FFD93D, #FF6B6B);
+    padding: 16px 24px;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    transition: transform 0.5s cubic-bezier(.5,1.6,.5,1);
+    z-index: 9999;
+    color: white;
+    font-weight: 700;
+    border: 4px solid white;
+  }
+  .toast-logro.visible { transform: translate(-50%, 0); }
+  .barra-progreso {
+    background: rgba(255,255,255,0.5);
+    border-radius: 999px;
+    height: 14px;
+    overflow: hidden;
+    border: 2px solid rgba(0,0,0,0.1);
+  }
+  .barra-relleno {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.5s ease-out;
+  }
+  .modal-fondo {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+    backdrop-filter: blur(4px);
+  }
+  .modal-contenido {
+    background: white;
+    border-radius: 32px;
+    padding: 32px;
+    max-width: 500px;
+    width: 100%;
+    border: 6px solid var(--acento);
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .luna-svg, .paco-svg {
+    width: 100px;
+    height: 100px;
+  }
+  .planta {
+    font-size: 48px;
+    display: inline-block;
+  }
+  .estrella-grande {
+    display: inline-block;
+    font-size: 64px;
+    opacity: 0;
+    transform: scale(0.3);
+    transition: all 0.6s cubic-bezier(.5,1.6,.5,1);
+  }
+  .estrella-grande.aparecer { opacity: 1; transform: scale(1); }
+  .estrella-grande.vacia { filter: grayscale(1) opacity(0.3); }
+  .item-tienda {
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 3px solid transparent;
+  }
+  .item-tienda:hover { transform: translateY(-4px); border-color: var(--secundario); }
+  .badge-precio {
+    background: var(--acento);
+    color: var(--texto);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .deuda-warning {
+    background: linear-gradient(135deg, #FF6B6B, #F472B6);
+    color: white;
+  }
+  .ahorro-good {
+    background: linear-gradient(135deg, #34D399, #4ECDC4);
+    color: white;
+  }
+  /* Scrollbar personalizada */
+  ::-webkit-scrollbar { width: 12px; }
+  ::-webkit-scrollbar-track { background: #FFE5B4; border-radius: 999px; }
+  ::-webkit-scrollbar-thumb { background: #FFB347; border-radius: 999px; }
+  /* No seleccionable */
+  .no-select { user-select: none; -webkit-user-select: none; }
+
+  .pestana-activa {
+    background: white;
+    color: var(--texto);
+    transform: translateY(-2px);
+  }
+  .pestana-inactiva {
+    background: rgba(255,255,255,0.5);
+    color: rgba(45,49,66,0.6);
+  }
+  /* === Tarjetas de avatar === */
+  .avatar-card {
+    background: white;
+    border: 4px solid transparent;
+    border-radius: 20px;
+    padding: 12px 8px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(.68,-0.55,.27,1.55);
+    text-align: center;
+  }
+  .avatar-card:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+  }
+  .avatar-card.seleccionado {
+    border-color: #FFD93D;
+    background: linear-gradient(135deg, #FFF6E0, #FFE5B4);
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(255,217,61,0.5);
+  }
+  .avatar-emoji {
+    font-size: 48px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .avatar-nombre {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--texto);
+  }
+  .input-nombre {
+    width: 100%;
+    padding: 14px 18px;
+    border: 3px solid #FFE5B4;
+    border-radius: 16px;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+    background: white;
+    color: var(--texto);
+    outline: none;
+    transition: all 0.2s;
+    font-family: 'Fredoka', sans-serif;
+  }
+  .input-nombre:focus {
+    border-color: #FFD93D;
+    box-shadow: 0 0 0 4px rgba(255,217,61,0.3);
+  }
+  .badge-jugador {
+    background: linear-gradient(135deg, #FFD93D, #FF6B6B);
+    color: white;
+    border: 3px solid white;
+    border-radius: 999px;
+    padding: 6px 14px 6px 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  }
+  .badge-avatar {
+    background: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+  }
+  /* === Sección educativa pantalla inicio === */
+  .seccion-edu {
+    background: linear-gradient(135deg, #FFFBEB, #FFF6E0);
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 16px;
+    border: 3px solid #FFE5B4;
+    text-align: left;
+  }
+  .seccion-edu-titulo {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .lista-aprenderan {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 600px) {
+    .lista-aprenderan { grid-template-columns: 1fr 1fr; }
+  }
+  .item-aprender {
+    background: white;
+    border-radius: 12px;
+    padding: 8px 12px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    border-left: 4px solid #FFD93D;
+  }
+  .item-aprender-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .item-aprender-txt {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .palabras-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  @media (min-width: 600px) {
+    .palabras-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .palabra-card {
+    background: white;
+    border-radius: 12px;
+    padding: 10px 12px;
+    border-left: 4px solid #4ECDC4;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  }
+  .palabra-titulo {
+    font-weight: 700;
+    font-size: 14px;
+    color: #4ECDC4;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 2px;
+  }
+  .palabra-def {
+    font-size: 12px;
+    color: #4b5563;
+    line-height: 1.3;
+  }
+  .toggle-edu {
+    background: #FFE5B4;
+    border: 3px solid #FFD93D;
+    border-radius: 16px;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--texto);
+    width: 100%;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 16px;
+    font-family: 'Fredoka', sans-serif;
+    transition: all 0.2s;
+  }
+  .toggle-edu:hover {
+    transform: translateY(-2px);
+    background: #FFD93D;
+  }
+  .seccion-importancia {
+    background: linear-gradient(135deg, #E0F2FE, #DBEAFE);
+    border-color: #93C5FD;
+  }
+  .seccion-palabras {
+    background: linear-gradient(135deg, #F0FDF4, #DCFCE7);
+    border-color: #86EFAC;
+  }
+  .pulso-suave {
+    animation: pulso 2s ease-in-out infinite;
+  }
+  @keyframes pulso {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+  }
+</style>
+</head>
+<body class="no-select">
+
+<!-- ============ PANTALLA INICIO ============ -->
+<div id="pantalla-inicio" class="min-h-screen flex flex-col items-center justify-center p-4">
+  <div class="card-juego p-8 md:p-12 max-w-2xl w-full text-center bounce-in">
+    <h1 class="titulo-juego text-4xl md:text-6xl mb-2" style="color: var(--primario)">🛒 El Mercado</h1>
+    <h2 class="text-2xl md:text-3xl mb-6 font-bold" style="color: var(--secundario)">Modo Avanzado</h2>
+    <div class="flex justify-center gap-4 mb-6 flotar">
+      <div class="text-7xl">🌙</div>
+      <div class="text-7xl">🦊</div>
+    </div>
+    <p class="text-xl mb-2" style="color: var(--texto)">¡Hola! Soy <b>Luna</b> y este es <b>Paco</b> 🦊</p>
+    <p class="text-lg mb-6 text-gray-600">Hoy vas a ser el <b>Gerente de tu Dinero</b> 💼</p>
+    <div class="bg-yellow-50 rounded-2xl p-4 mb-6 border-2 border-yellow-200">
+      <p class="text-base mb-2"><b>🎯 Tu misión:</b></p>
+      <p class="text-sm">Tienes <b>$1500</b> y <b>30 días</b>. Aprende a <b>ahorrar</b>, <b>invertir</b> y evitar <b>deudas</b>. ¡Y al final compra tu <b>bicicleta soñada</b> de $800! 🚲</p>
+    </div>
+
+    <!-- Botón ver/ocultar sección educativa -->
+    <button onclick="toggleSeccionEdu()" id="btn-toggle-edu" class="toggle-edu pulso-suave">
+      <span>🎓</span>
+      <span id="txt-toggle-edu">¿Qué aprenderás? Toca aquí</span>
+      <span id="flecha-edu">▼</span>
+    </button>
+
+    <!-- Sección educativa expandible -->
+    <div id="seccion-educativa" class="hidden">
+
+      <!-- ¿Qué aprenderán? -->
+      <div class="seccion-edu">
+        <div class="seccion-edu-titulo" style="color: #D97706">
+          <span class="text-2xl">🧠</span>
+          <span>¿Qué vas a aprender?</span>
+        </div>
+        <div class="lista-aprenderan">
+          <div class="item-aprender">
+            <span class="item-aprender-icon">🏦</span>
+            <span class="item-aprender-txt">Cómo el <b>banco</b> hace crecer tu dinero</span>
+          </div>
+          <div class="item-aprender">
+            <span class="item-aprender-icon">🌱</span>
+            <span class="item-aprender-txt">A <b>invertir</b> y tener paciencia</span>
+          </div>
+          <div class="item-aprender">
+            <span class="item-aprender-icon">🛡️</span>
+            <span class="item-aprender-txt">Por qué un <b>fondo de emergencia</b> te protege</span>
+          </div>
+          <div class="item-aprender">
+            <span class="item-aprender-icon">⚠️</span>
+            <span class="item-aprender-txt">Por qué las <b>deudas</b> son peligrosas</span>
+          </div>
+          <div class="item-aprender">
+            <span class="item-aprender-icon">💼</span>
+            <span class="item-aprender-txt">A <b>ganar dinero</b> con tu esfuerzo</span>
+          </div>
+          <div class="item-aprender">
+            <span class="item-aprender-icon">🎯</span>
+            <span class="item-aprender-txt">A <b>planear metas</b> y cumplirlas</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ¿Por qué es importante? -->
+      <div class="seccion-edu seccion-importancia">
+        <div class="seccion-edu-titulo" style="color: #1E40AF">
+          <span class="text-2xl">💡</span>
+          <span>¿Por qué es importante?</span>
+        </div>
+        <p class="text-sm mb-2" style="line-height: 1.5">
+          El dinero es una herramienta para <b>cumplir tus sueños</b>. 🌟 Aprender a manejarlo desde pequeño te da un <b>superpoder</b> para toda la vida.
+        </p>
+        <p class="text-sm" style="line-height: 1.5">
+          Las personas que saben <b>ahorrar</b>, <b>invertir</b> y <b>evitar deudas</b> tienen menos preocupaciones, pueden ayudar a su familia y lograr cosas grandes. ¡Tú también puedes ser una de ellas! 💪
+        </p>
+        <div style="background: white; border-radius: 12px; padding: 10px; margin-top: 10px; display: flex; gap: 10px; align-items: center;">
+          <span class="text-3xl">🦊</span>
+          <span class="text-xs" style="font-style: italic; color: #1E40AF">
+            "Paco dice: Quien aprende a manejar su dinero, manda sobre él. Quien no, su dinero manda sobre él."
+          </span>
+        </div>
+      </div>
+
+      <!-- Palabras nuevas -->
+      <div class="seccion-edu seccion-palabras">
+        <div class="seccion-edu-titulo" style="color: #166534">
+          <span class="text-2xl">📚</span>
+          <span>Palabras nuevas que aprenderás</span>
+        </div>
+        <div class="palabras-grid">
+          <div class="palabra-card">
+            <div class="palabra-titulo">🏦 Ahorro</div>
+            <div class="palabra-def">Guardar dinero hoy para usarlo mañana.</div>
+          </div>
+          <div class="palabra-card">
+            <div class="palabra-titulo">📈 Interés</div>
+            <div class="palabra-def">Dinero extra que ganas por guardar en el banco.</div>
+          </div>
+          <div class="palabra-card">
+            <div class="palabra-titulo">🌱 Inversión</div>
+            <div class="palabra-def">Poner tu dinero a trabajar para que crezca más.</div>
+          </div>
+          <div class="palabra-card">
+            <div class="palabra-titulo">📉 Deuda</div>
+            <div class="palabra-def">Dinero que pides prestado y debes devolver.</div>
+          </div>
+          <div class="palabra-card">
+            <div class="palabra-titulo">💳 Préstamo</div>
+            <div class="palabra-def">Dinero que el banco te da y debes pagar después con extra.</div>
+          </div>
+          <div class="palabra-card">
+            <div class="palabra-titulo">🛡️ Fondo de Emergencia</div>
+            <div class="palabra-def">Dinero guardado para problemas inesperados.</div>
+          </div>
+          <div class="palabra-card">
+            <div class="palabra-titulo">💰 Presupuesto</div>
+            <div class="palabra-def">Plan de cómo vas a gastar tu dinero.</div>
+          </div>
+          <div class="palabra-card">
+            <div class="palabra-titulo">⚖️ Riesgo</div>
+            <div class="palabra-def">Posibilidad de ganar mucho... o perder algo.</div>
+          </div>
+          <div class="palabra-card">
+            <div class="palabra-titulo">🎯 Meta financiera</div>
+            <div class="palabra-def">Algo que quieres comprar y por lo que ahorras.</div>
+          </div>
+          <div class="palabra-card">
+            <div class="palabra-titulo">💎 Patrimonio</div>
+            <div class="palabra-def">Todo el dinero y bienes que tienes.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="grid grid-cols-2 gap-3 mb-6 text-sm">
+      <div class="bg-green-100 rounded-xl p-3"><span class="text-2xl">🏦</span><br>Banco con interés</div>
+      <div class="bg-purple-100 rounded-xl p-3"><span class="text-2xl">🌱</span><br>Inversiones</div>
+      <div class="bg-blue-100 rounded-xl p-3"><span class="text-2xl">💼</span><br>Trabajitos</div>
+      <div class="bg-pink-100 rounded-xl p-3"><span class="text-2xl">🚨</span><br>Emergencias</div>
+    </div>
+    <button onclick="irAPersonalizacion()" class="btn-pop text-white text-2xl font-bold py-4 px-8 rounded-2xl w-full" style="background: var(--primario)">
+      ¡Empezar a jugar! 🎮
+    </button>
+    <button onclick="abrirInstrucciones()" class="btn-pop mt-3 text-base font-bold py-2 px-6 rounded-xl" style="background: var(--secundario); color: white">
+      📖 Cómo jugar
+    </button>
+    <div id="boton-continuar" class="hidden mt-3">
+      <button onclick="continuarJuego()" class="btn-pop text-white text-base font-bold py-2 px-6 rounded-xl w-full" style="background: var(--morado)">
+        ⏯️ Continuar partida guardada
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PANTALLA PERSONALIZACIÓN ============ -->
+<div id="pantalla-personalizacion" class="hidden min-h-screen flex flex-col items-center justify-center p-4">
+  <div class="card-juego p-6 md:p-10 max-w-2xl w-full bounce-in">
+    <div class="text-center mb-5">
+      <div class="text-6xl mb-2 flotar">✨</div>
+      <h2 class="titulo-juego text-3xl md:text-4xl mb-1" style="color: var(--primario)">¡Crea tu personaje!</h2>
+      <p class="text-base text-gray-600">Antes de empezar, dinos quién eres 😊</p>
+    </div>
+
+    <!-- Paso 1: Nombre -->
+    <div class="bg-yellow-50 rounded-2xl p-4 mb-4 border-2 border-yellow-200">
+      <label class="block font-bold mb-2 text-base" style="color: var(--texto)">
+        <span class="text-2xl">📝</span> ¿Cómo te llamas?
+      </label>
+      <input
+        type="text"
+        id="input-nombre-jugador"
+        class="input-nombre"
+        placeholder="Escribe tu nombre aquí..."
+        maxlength="15"
+        oninput="actualizarBotonEmpezar()"
+        autocomplete="off"
+      />
+      <p class="text-xs text-gray-500 mt-2 text-center">Máximo 15 letras</p>
+    </div>
+
+    <!-- Paso 2: Avatar -->
+    <div class="bg-blue-50 rounded-2xl p-4 mb-4 border-2 border-blue-200">
+      <label class="block font-bold mb-3 text-base text-center" style="color: var(--texto)">
+        <span class="text-2xl">🎨</span> Elige tu avatar
+      </label>
+      <div id="grid-avatares" class="grid grid-cols-4 md:grid-cols-6 gap-2"></div>
+    </div>
+
+    <!-- Vista previa -->
+    <div id="preview-jugador" class="hidden bg-gradient-to-r from-yellow-100 to-orange-100 rounded-2xl p-4 mb-4 text-center border-2 border-yellow-300">
+      <p class="text-sm mb-1 text-gray-600">¡Te ves genial!</p>
+      <div class="flex items-center justify-center gap-3">
+        <div id="preview-avatar" class="text-5xl"></div>
+        <div class="text-2xl font-bold" style="color: var(--primario)">¡Hola, <span id="preview-nombre"></span>!</div>
+      </div>
+    </div>
+
+    <button id="btn-empezar-final" onclick="iniciarJuego()" disabled class="btn-pop text-white text-xl font-bold py-4 px-8 rounded-2xl w-full opacity-50 cursor-not-allowed" style="background: var(--primario)">
+      ¡Vamos a jugar! 🚀
+    </button>
+    <button onclick="volverAInicio()" class="btn-pop mt-3 text-sm font-bold py-2 px-6 rounded-xl w-full bg-gray-200 text-gray-700">
+      ← Volver
+    </button>
+  </div>
+</div>
+
+<!-- ============ PANTALLA JUEGO ============ -->
+<div id="pantalla-juego" class="hidden min-h-screen p-3 md:p-6">
+
+  <!-- Badge del jugador -->
+  <div class="max-w-6xl mx-auto mb-3 flex justify-center">
+    <div class="badge-jugador">
+      <div id="badge-avatar" class="badge-avatar">🌙</div>
+      <span id="badge-nombre">Jugador</span>
+    </div>
+  </div>
+
+  <!-- HUD SUPERIOR -->
+  <div class="max-w-6xl mx-auto mb-4">
+    <div class="card-juego p-4 grid grid-cols-2 md:grid-cols-5 gap-3">
+      <div class="bg-yellow-100 rounded-xl p-3 text-center">
+        <div class="text-2xl mb-1">💰</div>
+        <div class="text-xs text-gray-600">Dinero</div>
+        <div id="hud-dinero" class="text-xl md:text-2xl font-bold" style="color: var(--primario)">$1500</div>
+      </div>
+      <div class="bg-blue-100 rounded-xl p-3 text-center">
+        <div class="text-2xl mb-1">🏦</div>
+        <div class="text-xs text-gray-600">En el Banco</div>
+        <div id="hud-banco" class="text-xl md:text-2xl font-bold" style="color: var(--secundario)">$0</div>
+      </div>
+      <div class="bg-purple-100 rounded-xl p-3 text-center">
+        <div class="text-2xl mb-1">🌱</div>
+        <div class="text-xs text-gray-600">Invertido</div>
+        <div id="hud-inversion" class="text-xl md:text-2xl font-bold" style="color: var(--morado)">$0</div>
+      </div>
+      <div class="bg-red-100 rounded-xl p-3 text-center">
+        <div class="text-2xl mb-1">📉</div>
+        <div class="text-xs text-gray-600">Deuda</div>
+        <div id="hud-deuda" class="text-xl md:text-2xl font-bold" style="color: var(--primario)">$0</div>
+      </div>
+      <div class="bg-orange-100 rounded-xl p-3 text-center">
+        <div class="text-2xl mb-1">📅</div>
+        <div class="text-xs text-gray-600">Día</div>
+        <div id="hud-dia" class="text-xl md:text-2xl font-bold" style="color: var(--texto)">1/30</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BARRAS DE ESTADO -->
+  <div class="max-w-6xl mx-auto mb-4">
+    <div class="card-juego p-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+      <div>
+        <div class="flex justify-between text-sm mb-1">
+          <span class="font-bold">❤️ Salud</span>
+          <span id="txt-salud">100%</span>
+        </div>
+        <div class="barra-progreso">
+          <div id="barra-salud" class="barra-relleno" style="width:100%; background: linear-gradient(90deg, #FF6B6B, #F472B6)"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-sm mb-1">
+          <span class="font-bold">😊 Felicidad</span>
+          <span id="txt-felicidad">100%</span>
+        </div>
+        <div class="barra-progreso">
+          <div id="barra-felicidad" class="barra-relleno" style="width:100%; background: linear-gradient(90deg, #FFD93D, #FF6B6B)"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-sm mb-1">
+          <span class="font-bold">📚 Estudios</span>
+          <span id="txt-estudios">100%</span>
+        </div>
+        <div class="barra-progreso">
+          <div id="barra-estudios" class="barra-relleno" style="width:100%; background: linear-gradient(90deg, #4ECDC4, #A78BFA)"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- META -->
+  <div class="max-w-6xl mx-auto mb-4">
+    <div class="card-juego p-4 flex items-center gap-3">
+      <div class="text-4xl flotar">🚲</div>
+      <div class="flex-1">
+        <div class="flex justify-between items-center mb-1">
+          <span class="font-bold text-sm">🎯 Meta: Bicicleta soñada ($800)</span>
+          <span id="txt-meta" class="text-sm font-bold" style="color: var(--secundario)">$0/$800</span>
+        </div>
+        <div class="barra-progreso">
+          <div id="barra-meta" class="barra-relleno" style="width:0%; background: linear-gradient(90deg, #4ECDC4, #34D399)"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PESTAÑAS -->
+  <div class="max-w-6xl mx-auto mb-4">
+    <div class="grid grid-cols-3 md:grid-cols-5 gap-2">
+      <button onclick="cambiarPestana('mercado')" id="btn-mercado" class="btn-pop pestana-activa font-bold py-3 rounded-xl text-sm md:text-base">
+        🛒 Mercado
+      </button>
+      <button onclick="cambiarPestana('banco')" id="btn-banco" class="btn-pop pestana-inactiva font-bold py-3 rounded-xl text-sm md:text-base">
+        🏦 Banco
+      </button>
+      <button onclick="cambiarPestana('inversion')" id="btn-inversion" class="btn-pop pestana-inactiva font-bold py-3 rounded-xl text-sm md:text-base">
+        🌱 Invertir
+      </button>
+      <button onclick="cambiarPestana('trabajos')" id="btn-trabajos" class="btn-pop pestana-inactiva font-bold py-3 rounded-xl text-sm md:text-base">
+        💼 Trabajitos
+      </button>
+      <button onclick="cambiarPestana('logros')" id="btn-logros" class="btn-pop pestana-inactiva font-bold py-3 rounded-xl text-sm md:text-base">
+        🏆 Logros
+      </button>
+    </div>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <div class="max-w-6xl mx-auto">
+
+    <!-- PESTAÑA MERCADO -->
+    <div id="pestana-mercado" class="card-juego p-4 md:p-6">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="text-5xl">🛒</div>
+        <div>
+          <h3 class="text-2xl font-bold" style="color: var(--primario)">El Mercado</h3>
+          <p class="text-sm text-gray-600">Compra lo que necesitas (¡ojo con los deseos!)</p>
+        </div>
+      </div>
+      <div id="lista-mercado" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+    </div>
+
+    <!-- PESTAÑA BANCO -->
+    <div id="pestana-banco" class="hidden card-juego p-4 md:p-6">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="text-5xl">🏦</div>
+        <div>
+          <h3 class="text-2xl font-bold" style="color: var(--secundario)">Banco Lunar</h3>
+          <p class="text-sm text-gray-600">Tu dinero crece <b>6%</b> cada 5 días si lo guardas aquí 📈</p>
+        </div>
+      </div>
+
+      <!-- Consejo de Paco -->
+      <div class="bg-blue-50 border-l-4 border-blue-400 p-3 rounded-r-xl mb-4 flex gap-3 items-start">
+        <div class="text-3xl">🦊</div>
+        <p class="text-sm"><b>Paco dice:</b> "¡Tener un <b>fondo de emergencia</b> de al menos $300 te salvará de problemas! Es el superpoder de las personas inteligentes 💪"</p>
+      </div>
+
+      <!-- Estado actual -->
+      <div class="grid grid-cols-2 gap-3 mb-4">
+        <div class="ahorro-good rounded-2xl p-4 text-center">
+          <div class="text-3xl mb-1">💰</div>
+          <div class="text-sm">En el Banco</div>
+          <div id="banco-monto" class="text-2xl font-bold">$0</div>
+          <div id="banco-prox" class="text-xs mt-1 opacity-90">Próximo interés en 5 días</div>
+        </div>
+        <div id="caja-deuda" class="bg-gray-200 rounded-2xl p-4 text-center">
+          <div class="text-3xl mb-1">📉</div>
+          <div class="text-sm">Deuda actual</div>
+          <div id="deuda-monto" class="text-2xl font-bold text-gray-500">$0</div>
+          <div class="text-xs mt-1 opacity-90">¡Mientras menos, mejor!</div>
+        </div>
+      </div>
+
+      <!-- Acciones -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+        <div class="bg-green-50 rounded-2xl p-4 border-2 border-green-200">
+          <h4 class="font-bold mb-2">💵 Depositar en el Banco</h4>
+          <p class="text-xs text-gray-600 mb-3">Guarda tu dinero y gana intereses cada 5 días</p>
+          <div class="grid grid-cols-3 gap-2 mb-2">
+            <button onclick="depositar(50)" class="btn-pop bg-green-400 text-white font-bold py-2 rounded-xl text-sm">$50</button>
+            <button onclick="depositar(100)" class="btn-pop bg-green-500 text-white font-bold py-2 rounded-xl text-sm">$100</button>
+            <button onclick="depositar(300)" class="btn-pop bg-green-600 text-white font-bold py-2 rounded-xl text-sm">$300</button>
+          </div>
+          <button onclick="depositarTodo()" class="btn-pop bg-emerald-500 text-white font-bold py-2 rounded-xl text-sm w-full">💰 Depositar todo</button>
+        </div>
+
+        <div class="bg-yellow-50 rounded-2xl p-4 border-2 border-yellow-200">
+          <h4 class="font-bold mb-2">💸 Retirar del Banco</h4>
+          <p class="text-xs text-gray-600 mb-3">Saca dinero cuando lo necesites</p>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="retirar(50)" class="btn-pop bg-yellow-400 text-white font-bold py-2 rounded-xl text-sm">$50</button>
+            <button onclick="retirar(100)" class="btn-pop bg-yellow-500 text-white font-bold py-2 rounded-xl text-sm">$100</button>
+            <button onclick="retirar(300)" class="btn-pop bg-yellow-600 text-white font-bold py-2 rounded-xl text-sm">$300</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Préstamos -->
+      <div class="deuda-warning rounded-2xl p-4">
+        <h4 class="font-bold mb-2">⚠️ Pedir Préstamo (¡con cuidado!)</h4>
+        <p class="text-sm mb-3 opacity-95">Recibes el dinero, pero <b>devuelves 25% más</b>. ¡Las deudas son caras!</p>
+        <div class="grid grid-cols-3 gap-2 mb-3">
+          <button onclick="pedirPrestamo(100)" class="btn-pop bg-white font-bold py-2 rounded-xl text-sm" style="color: var(--primario)">$100<br><span class="text-xs opacity-70">→ pagas $125</span></button>
+          <button onclick="pedirPrestamo(200)" class="btn-pop bg-white font-bold py-2 rounded-xl text-sm" style="color: var(--primario)">$200<br><span class="text-xs opacity-70">→ pagas $250</span></button>
+          <button onclick="pedirPrestamo(500)" class="btn-pop bg-white font-bold py-2 rounded-xl text-sm" style="color: var(--primario)">$500<br><span class="text-xs opacity-70">→ pagas $625</span></button>
+        </div>
+        <button id="btn-pagar-deuda" onclick="pagarDeuda()" class="btn-pop bg-white font-bold py-2 rounded-xl text-sm w-full hidden" style="color: var(--primario)">
+          💳 Pagar deuda completa
+        </button>
+      </div>
+    </div>
+
+    <!-- PESTAÑA INVERSIÓN -->
+    <div id="pestana-inversion" class="hidden card-juego p-4 md:p-6">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="text-5xl">🌱</div>
+        <div>
+          <h3 class="text-2xl font-bold" style="color: var(--morado)">Mercado de Inversiones</h3>
+          <p class="text-sm text-gray-600">Tu dinero puede crecer... ¡pero hay que ser paciente!</p>
+        </div>
+      </div>
+
+      <div class="bg-purple-50 border-l-4 border-purple-400 p-3 rounded-r-xl mb-4 flex gap-3 items-start">
+        <div class="text-3xl">🦊</div>
+        <p class="text-sm"><b>Paco dice:</b> "¡La <b>paciencia</b> es el superpoder del dinero! Las inversiones tardan, pero crecen mucho 🌳"</p>
+      </div>
+
+      <div id="lista-inversiones" class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4"></div>
+
+      <div id="mis-inversiones" class="hidden">
+        <h4 class="font-bold mb-2">🌿 Mis Inversiones Activas</h4>
+        <div id="lista-mis-inversiones" class="space-y-2"></div>
+      </div>
+    </div>
+
+    <!-- PESTAÑA TRABAJOS -->
+    <div id="pestana-trabajos" class="hidden card-juego p-4 md:p-6">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="text-5xl">💼</div>
+        <div>
+          <h3 class="text-2xl font-bold" style="color: var(--verde)">Trabajitos del Día</h3>
+          <p class="text-sm text-gray-600">Gana dinero extra ayudando o creando algo</p>
+        </div>
+      </div>
+
+      <div class="bg-green-50 border-l-4 border-green-400 p-3 rounded-r-xl mb-4 flex gap-3 items-start">
+        <div class="text-3xl">🦊</div>
+        <p class="text-sm"><b>Paco dice:</b> "¡Trabajar es genial! Pero recuerda descansar también 😴 Si trabajas mucho, te cansas."</p>
+      </div>
+
+      <div id="lista-trabajos" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+
+      <div id="msg-trabajos" class="hidden text-center py-8">
+        <div class="text-6xl mb-3">😴</div>
+        <p class="text-lg font-bold">¡Ya hiciste tus trabajitos!</p>
+        <p class="text-sm text-gray-600">Vuelve en unos días para más trabajos</p>
+      </div>
+    </div>
+
+    <!-- PESTAÑA LOGROS -->
+    <div id="pestana-logros" class="hidden card-juego p-4 md:p-6">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="text-5xl">🏆</div>
+        <div>
+          <h3 class="text-2xl font-bold" style="color: var(--acento)">Mis Logros</h3>
+          <p class="text-sm text-gray-600">Desbloquea medallas siendo un buen Gerente del Dinero</p>
+        </div>
+      </div>
+      <div id="lista-logros" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </div>
+  </div>
+
+  <!-- BOTÓN AVANZAR DÍA -->
+  <div class="max-w-6xl mx-auto mt-4 sticky bottom-3 z-10">
+    <button onclick="avanzarDia()" id="btn-avanzar" class="btn-pop w-full text-white text-xl font-bold py-4 rounded-2xl flex items-center justify-center gap-3" style="background: linear-gradient(135deg, #FF6B6B, #FFD93D)">
+      ⏭️ Pasar al siguiente día
+    </button>
+  </div>
+
+  <!-- BOTÓN REINICIAR -->
+  <div class="max-w-6xl mx-auto mt-3 mb-6 flex gap-2">
+    <button onclick="reiniciarTodo()" class="btn-pop flex-1 bg-gray-200 text-gray-700 font-bold py-2 rounded-xl text-sm">
+      🔄 Reiniciar juego
+    </button>
+    <button onclick="abrirInstrucciones()" class="btn-pop flex-1 bg-gray-200 text-gray-700 font-bold py-2 rounded-xl text-sm">
+      📖 Cómo jugar
+    </button>
+  </div>
+</div>
+
+<!-- ============ MODAL EVENTO ============ -->
+<div id="modal-evento" class="hidden modal-fondo">
+  <div class="modal-contenido text-center bounce-in">
+    <div id="evento-icono" class="text-7xl mb-3">🚨</div>
+    <h3 id="evento-titulo" class="text-2xl font-bold mb-2" style="color: var(--primario)">¡Evento!</h3>
+    <p id="evento-mensaje" class="text-base mb-4 text-gray-700"></p>
+    <div id="evento-resultado" class="bg-yellow-50 rounded-2xl p-4 mb-4 hidden"></div>
+    <button id="evento-btn" onclick="cerrarModalEvento()" class="btn-pop text-white font-bold py-3 px-8 rounded-2xl w-full text-lg" style="background: var(--secundario)">
+      Continuar
+    </button>
+  </div>
+</div>
+
+<!-- ============ MODAL TRABAJITO ============ -->
+<div id="modal-trabajito" class="hidden modal-fondo">
+  <div class="modal-contenido text-center">
+    <h3 id="trabajito-titulo" class="text-xl font-bold mb-2" style="color: var(--verde)"></h3>
+    <p id="trabajito-instr" class="text-sm mb-4 text-gray-600"></p>
+    <div id="trabajito-juego" class="bg-yellow-50 rounded-2xl p-4 mb-4 flex items-center justify-center" style="min-height: 200px"></div>
+    <p id="trabajito-progreso" class="text-sm font-bold mb-2"></p>
+    <button onclick="cerrarTrabajito()" class="btn-pop bg-gray-200 text-gray-700 font-bold py-2 px-6 rounded-xl text-sm">
+      Cancelar
+    </button>
+  </div>
+</div>
+
+<!-- ============ MODAL INSTRUCCIONES ============ -->
+<div id="modal-instrucciones" class="hidden modal-fondo">
+  <div class="modal-contenido bounce-in">
+    <h3 class="text-2xl font-bold mb-3 text-center" style="color: var(--primario)">📖 Cómo jugar</h3>
+    <div class="space-y-3 text-sm">
+      <div class="bg-yellow-50 rounded-xl p-3"><b>🎯 Meta:</b> Sobrevive 30 días, mantén tu salud, felicidad y estudios altos, y compra la <b>bicicleta de $800</b>.</div>
+      <div class="bg-blue-50 rounded-xl p-3"><b>🏦 Banco:</b> Guarda dinero y crece <b>6% cada 5 días</b>. ¡Magia del interés compuesto!</div>
+      <div class="bg-purple-50 rounded-xl p-3"><b>🌱 Inversiones:</b> Tardan más en crecer pero dan más ganancia. ¡Sé paciente!</div>
+      <div class="bg-red-50 rounded-xl p-3"><b>📉 Préstamos:</b> Te dan dinero rápido pero <b>devuelves 25% más</b>. ¡Cuidado!</div>
+      <div class="bg-orange-50 rounded-xl p-3"><b>🚨 Emergencias:</b> Pueden pasar. Tener un <b>fondo de $300+</b> te protege.</div>
+      <div class="bg-green-50 rounded-xl p-3"><b>💼 Trabajitos:</b> Gana dinero extra haciendo mini-juegos.</div>
+    </div>
+    <button onclick="cerrarInstrucciones()" class="btn-pop mt-4 w-full text-white font-bold py-3 rounded-2xl" style="background: var(--secundario)">
+      ¡Entendido! 👍
+    </button>
+  </div>
+</div>
+
+<!-- ============ PANTALLA FINAL ============ -->
+<div id="pantalla-final" class="hidden min-h-screen p-4 flex items-center justify-center">
+  <div class="card-juego p-6 md:p-10 max-w-3xl w-full bounce-in">
+    <div class="text-center mb-6">
+      <div id="final-avatar" class="text-7xl mb-3">🎉</div>
+      <h2 class="titulo-juego text-3xl md:text-4xl mb-2" style="color: var(--primario)">¡Reporte de Finanzas!</h2>
+      <p id="final-saludo" class="text-gray-600">30 días han pasado</p>
+    </div>
+
+    <div id="estrellas-final" class="text-center mb-6"></div>
+
+    <div id="resumen-numeros" class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6"></div>
+
+    <div class="mb-6">
+      <h3 class="text-xl font-bold mb-3 text-center" style="color: var(--secundario)">📋 Tu reporte:</h3>
+      <div id="mensajes-reporte" class="space-y-2"></div>
+    </div>
+
+    <div class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-5 mb-6 border-2 border-yellow-200">
+      <h3 class="text-xl font-bold mb-3 text-center" style="color: var(--primario)">✨ 5 lecciones clave</h3>
+      <div id="lecciones-finales" class="space-y-3"></div>
+    </div>
+
+    <div class="text-center">
+      <p id="puntaje-final" class="text-4xl font-bold mb-4" style="color: var(--morado)"></p>
+      <button onclick="reiniciarTodo()" class="btn-pop text-white font-bold py-4 px-8 rounded-2xl w-full text-xl" style="background: var(--primario)">
+        🎮 Jugar de nuevo
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============== ESTADO DEL JUEGO ==============
+const estadoInicial = {
+  nombreJugador: '',
+  avatarJugador: '🌙',
+  dia: 1,
+  diasMaximos: 30,
+  dinero: 1500,
+  banco: 0,
+  deuda: 0,
+  proxInteres: 5, // próxima fecha de interés bancario
+  salud: 100,
+  felicidad: 100,
+  estudios: 100,
+  inversiones: [], // {tipo, monto, diaCompra, diaMaduracion, ganancia}
+  tieneBici: false,
+  metaBici: 800,
+  trabajosHechosHoy: false,
+  ultimoDiaTrabajo: 0,
+  comprasNecesidades: 0,
+  comprasDeseos: 0,
+  emergenciasResueltas: 0,
+  emergenciasFracasadas: 0,
+  diasSinComer: 0,
+  diasSinDormir: 0,
+  estadisticas: {
+    interesGanado: 0,
+    interesPagado: 0,
+    gananciasInversion: 0,
+    perdidasInversion: 0,
+    dineroTrabajos: 0
+  },
+  logrosDesbloqueados: []
+};
+
+let estado = JSON.parse(JSON.stringify(estadoInicial));
+
+// ============== ITEMS DEL MERCADO ==============
+const itemsMercado = [
+  { id: 'pan', nombre: 'Pan', emoji: '🍞', precio: 15, tipo: 'necesidad', efecto: { salud: 5, felicidad: 2 } },
+  { id: 'frutas', nombre: 'Frutas', emoji: '🍎', precio: 25, tipo: 'necesidad', efecto: { salud: 10, felicidad: 3 } },
+  { id: 'verduras', nombre: 'Verduras', emoji: '🥦', precio: 20, tipo: 'necesidad', efecto: { salud: 12, felicidad: 1 } },
+  { id: 'leche', nombre: 'Leche', emoji: '🥛', precio: 18, tipo: 'necesidad', efecto: { salud: 8, felicidad: 2 } },
+  { id: 'libro', nombre: 'Libro', emoji: '📚', precio: 30, tipo: 'necesidad', efecto: { estudios: 15, felicidad: 5 } },
+  { id: 'ropa', nombre: 'Ropa', emoji: '👕', precio: 40, tipo: 'necesidad', efecto: { felicidad: 8, salud: 2 } },
+  { id: 'helado', nombre: 'Helado', emoji: '🍦', precio: 10, tipo: 'deseo', efecto: { felicidad: 8, salud: -2 } },
+  { id: 'caramelos', nombre: 'Caramelos', emoji: '🍭', precio: 8, tipo: 'deseo', efecto: { felicidad: 5, salud: -3 } },
+  { id: 'juguete', nombre: 'Juguete', emoji: '🧸', precio: 50, tipo: 'deseo', efecto: { felicidad: 15 } },
+  { id: 'videojuego', nombre: 'Videojuego', emoji: '🎮', precio: 80, tipo: 'deseo', efecto: { felicidad: 20, estudios: -5 } },
+  { id: 'bici', nombre: 'Bicicleta 🎯', emoji: '🚲', precio: 800, tipo: 'meta', efecto: { felicidad: 50, salud: 20 } }
+];
+
+// ============== INVERSIONES DISPONIBLES ==============
+const inversionesDisponibles = [
+  {
+    id: 'semilla',
+    nombre: 'Semilla Mágica',
+    emoji: '🌱',
+    minimo: 50,
+    diasMaduracion: 8,
+    rendimientoMin: 1.3,
+    rendimientoMax: 1.6,
+    color: '#34D399',
+    descripcion: 'Crece en 8 días. Riesgo bajo. Ganancia 30-60%.'
+  },
+  {
+    id: 'tienda',
+    nombre: 'Acciones Tienda Juguetes',
+    emoji: '🏪',
+    minimo: 100,
+    diasMaduracion: 10,
+    rendimientoMin: 1.4,
+    rendimientoMax: 2.0,
+    color: '#A78BFA',
+    descripcion: 'Crece en 10 días. Riesgo medio. Ganancia 40-100%.'
+  },
+  {
+    id: 'cohete',
+    nombre: 'Cohete Espacial',
+    emoji: '🚀',
+    minimo: 200,
+    diasMaduracion: 12,
+    rendimientoMin: 0.7,
+    rendimientoMax: 2.5,
+    color: '#FF6B6B',
+    descripcion: 'Crece en 12 días. ¡Riesgo alto! Puede subir o bajar.'
+  }
+];
+
+// ============== TRABAJITOS ==============
+const trabajitosDisponibles = [
+  { id: 'frutas', nombre: 'Ordenar frutas', emoji: '🍎', pago: 80, costoSalud: 3, descripcion: '¡Haz 5 clics rápidos!' },
+  { id: 'limonada', nombre: 'Vender limonada', emoji: '🍋', pago: 60, costoSalud: 2, descripcion: '¡Atrapa los clientes!' },
+  { id: 'mascotas', nombre: 'Pasear mascotas', emoji: '🐶', pago: 100, costoSalud: 5, descripcion: '¡Sigue al perrito!' },
+  { id: 'jardin', nombre: 'Cuidar el jardín', emoji: '🌻', pago: 70, costoSalud: 4, descripcion: '¡Riega las flores!' }
+];
+
+// ============== EVENTOS / EMERGENCIAS ==============
+const eventosEmergencia = [
+  { titulo: '¡La abuelita se enfermó!', icono: '🤒', mensaje: 'Necesitas $200 para sus medicinas.', costo: 200 },
+  { titulo: '¡Se rompió tu mochila!', icono: '🎒', mensaje: 'Necesitas $150 para una nueva.', costo: 150 },
+  { titulo: '¡Se cayó tu bicicleta!', icono: '🔧', mensaje: 'La reparación cuesta $100.', costo: 100 },
+  { titulo: '¡Tu mascota se enfermó!', icono: '🐱', mensaje: 'El veterinario cobra $180.', costo: 180 },
+  { titulo: '¡Goteras en casa!', icono: '🏠', mensaje: 'El plomero cobra $250.', costo: 250 },
+  { titulo: '¡Visita médica urgente!', icono: '🏥', mensaje: 'La consulta cuesta $220.', costo: 220 }
+];
+
+const eventosBuenos = [
+  { titulo: '¡Encontraste $50!', icono: '💵', mensaje: 'Tienes suerte hoy.', bonus: 50 },
+  { titulo: '¡Premio escolar!', icono: '🏅', mensaje: '¡Ganaste $80 por buenas notas!', bonus: 80 },
+  { titulo: '¡Regalo de tía!', icono: '🎁', mensaje: 'Tu tía te dio $100.', bonus: 100 },
+  { titulo: '¡Feria local!', icono: '🎪', mensaje: 'Vendiste manualidades por $70.', bonus: 70 }
+];
+
+// ============== LOGROS ==============
+const logrosLista = [
+  { id: 'primer-ahorro', nombre: 'Primer Ahorro', icono: '🏦', descripcion: 'Deposita por primera vez en el Banco' },
+  { id: 'fondo-emergencia', nombre: 'Fondo de Emergencia', icono: '🛡️', descripcion: 'Ten $300+ guardados en el Banco' },
+  { id: 'primer-inversion', nombre: 'Inversor Novato', icono: '🌱', descripcion: 'Haz tu primera inversión' },
+  { id: 'cosecha', nombre: '¡Cosecha!', icono: '💎', descripcion: 'Gana dinero con una inversión' },
+  { id: 'trabajador', nombre: 'Trabajador', icono: '💼', descripcion: 'Completa 3 trabajitos' },
+  { id: 'sin-deudas', nombre: 'Sin Deudas', icono: '😎', descripcion: 'Termina el día 30 sin deudas' },
+  { id: 'comprador-listo', nombre: 'Comprador Listo', icono: '🧠', descripcion: 'Compra 5 cosas necesarias' },
+  { id: 'meta-cumplida', nombre: '¡Bicicleta!', icono: '🚲', descripcion: 'Compra la bicicleta soñada' },
+  { id: 'emergencia-superada', nombre: 'Resistente', icono: '💪', descripcion: 'Resuelve una emergencia con tu fondo' },
+  { id: 'gerente', nombre: 'Gerente del Dinero', icono: '👔', descripcion: 'Termina el juego con $1500+ en total' }
+];
+
+// ============== LOCALSTORAGE ==============
+function guardar() {
+  try { localStorage.setItem('mercadoAvanzado', JSON.stringify(estado)); } catch(e) {}
+}
+function cargar() {
+  try {
+    const d = localStorage.getItem('mercadoAvanzado');
+    if (d) return JSON.parse(d);
+  } catch(e) {}
+  return null;
+}
+function borrar() {
+  try { localStorage.removeItem('mercadoAvanzado'); } catch(e) {}
+}
+
+// ============== INICIO ==============
+window.addEventListener('load', () => {
+  const guardado = cargar();
+  if (guardado && guardado.dia < guardado.diasMaximos && !guardado.juegoTerminado) {
+    document.getElementById('boton-continuar').classList.remove('hidden');
+  }
+});
+
+function abrirInstrucciones() {
+  document.getElementById('modal-instrucciones').classList.remove('hidden');
+  document.getElementById('modal-instrucciones').classList.add('flex');
+}
+function cerrarInstrucciones() {
+  document.getElementById('modal-instrucciones').classList.add('hidden');
+  document.getElementById('modal-instrucciones').classList.remove('flex');
+}
+
+function toggleSeccionEdu() {
+  const seccion = document.getElementById('seccion-educativa');
+  const txt = document.getElementById('txt-toggle-edu');
+  const flecha = document.getElementById('flecha-edu');
+  const btn = document.getElementById('btn-toggle-edu');
+  if (seccion.classList.contains('hidden')) {
+    seccion.classList.remove('hidden');
+    txt.textContent = 'Ocultar información';
+    flecha.textContent = '▲';
+    btn.classList.remove('pulso-suave');
+    sonidoMoneda();
+    // Scroll suave a la sección
+    setTimeout(() => seccion.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+  } else {
+    seccion.classList.add('hidden');
+    txt.textContent = '¿Qué aprenderás? Toca aquí';
+    flecha.textContent = '▼';
+  }
+}
+
+// ============== PERSONALIZACIÓN DEL JUGADOR ==============
+const avataresDisponibles = [
+  { emoji: '🌙', nombre: 'Luna' },
+  { emoji: '☀️', nombre: 'Sol' },
+  { emoji: '⭐', nombre: 'Estrella' },
+  { emoji: '🦊', nombre: 'Zorrito' },
+  { emoji: '🐱', nombre: 'Gatito' },
+  { emoji: '🐶', nombre: 'Perrito' },
+  { emoji: '🐼', nombre: 'Panda' },
+  { emoji: '🦄', nombre: 'Unicornio' },
+  { emoji: '🐯', nombre: 'Tigre' },
+  { emoji: '🐸', nombre: 'Rana' },
+  { emoji: '🐵', nombre: 'Mono' },
+  { emoji: '🦁', nombre: 'León' },
+  { emoji: '🐰', nombre: 'Conejo' },
+  { emoji: '🦋', nombre: 'Mariposa' },
+  { emoji: '🐢', nombre: 'Tortuga' },
+  { emoji: '🦉', nombre: 'Búho' },
+  { emoji: '🐧', nombre: 'Pingüino' },
+  { emoji: '🦖', nombre: 'Dino' }
+];
+
+let avatarSeleccionado = '🌙';
+
+function irAPersonalizacion() {
+  document.getElementById('pantalla-inicio').classList.add('hidden');
+  document.getElementById('pantalla-personalizacion').classList.remove('hidden');
+  renderAvatares();
+  // Recuperar nombre/avatar previo si existe
+  try {
+    const previo = localStorage.getItem('mercadoJugadorPerfil');
+    if (previo) {
+      const p = JSON.parse(previo);
+      if (p.nombre) document.getElementById('input-nombre-jugador').value = p.nombre;
+      if (p.avatar) avatarSeleccionado = p.avatar;
+    }
+  } catch(e) {}
+  marcarAvatarSeleccionado();
+  actualizarBotonEmpezar();
+  setTimeout(() => document.getElementById('input-nombre-jugador').focus(), 300);
+}
+
+function volverAInicio() {
+  document.getElementById('pantalla-personalizacion').classList.add('hidden');
+  document.getElementById('pantalla-inicio').classList.remove('hidden');
+}
+
+function renderAvatares() {
+  const cont = document.getElementById('grid-avatares');
+  cont.innerHTML = '';
+  avataresDisponibles.forEach(av => {
+    const card = document.createElement('div');
+    card.className = 'avatar-card';
+    card.dataset.emoji = av.emoji;
+    card.onclick = () => seleccionarAvatar(av.emoji);
+    card.innerHTML = `
+      <span class="avatar-emoji">${av.emoji}</span>
+      <span class="avatar-nombre">${av.nombre}</span>
+    `;
+    cont.appendChild(card);
+  });
+}
+
+function seleccionarAvatar(emoji) {
+  avatarSeleccionado = emoji;
+  marcarAvatarSeleccionado();
+  actualizarBotonEmpezar();
+  sonidoMoneda();
+}
+
+function marcarAvatarSeleccionado() {
+  document.querySelectorAll('.avatar-card').forEach(c => {
+    if (c.dataset.emoji === avatarSeleccionado) {
+      c.classList.add('seleccionado');
+    } else {
+      c.classList.remove('seleccionado');
+    }
+  });
+}
+
+function actualizarBotonEmpezar() {
+  const nombre = document.getElementById('input-nombre-jugador').value.trim();
+  const btn = document.getElementById('btn-empezar-final');
+  const preview = document.getElementById('preview-jugador');
+  if (nombre.length >= 1 && avatarSeleccionado) {
+    btn.disabled = false;
+    btn.classList.remove('opacity-50', 'cursor-not-allowed');
+    preview.classList.remove('hidden');
+    document.getElementById('preview-avatar').textContent = avatarSeleccionado;
+    document.getElementById('preview-nombre').textContent = nombre;
+  } else {
+    btn.disabled = true;
+    btn.classList.add('opacity-50', 'cursor-not-allowed');
+    preview.classList.add('hidden');
+  }
+}
+
+function iniciarJuego() {
+  const nombre = document.getElementById('input-nombre-jugador').value.trim();
+  if (!nombre) {
+    document.getElementById('input-nombre-jugador').focus();
+    return;
+  }
+  estado = JSON.parse(JSON.stringify(estadoInicial));
+  estado.nombreJugador = nombre;
+  estado.avatarJugador = avatarSeleccionado;
+  // Guardar perfil para futuras partidas
+  try {
+    localStorage.setItem('mercadoJugadorPerfil', JSON.stringify({ nombre, avatar: avatarSeleccionado }));
+  } catch(e) {}
+  document.getElementById('pantalla-personalizacion').classList.add('hidden');
+  document.getElementById('pantalla-inicio').classList.add('hidden');
+  document.getElementById('pantalla-juego').classList.remove('hidden');
+  renderTodo();
+  // Saludo de bienvenida personalizado
+  setTimeout(() => {
+    document.getElementById('evento-icono').textContent = avatarSeleccionado;
+    document.getElementById('evento-titulo').textContent = `¡Bienvenido/a, ${nombre}!`;
+    document.getElementById('evento-mensaje').innerHTML = `<b>Paco 🦊 dice:</b><br>"¡Qué bueno verte! Tienes <b>$1500</b> y <b>30 días</b> para ser un gran <b>Gerente del Dinero</b>. ¡Yo te ayudaré!"`;
+    document.getElementById('evento-resultado').classList.add('hidden');
+    document.getElementById('modal-evento').classList.remove('hidden');
+    document.getElementById('modal-evento').classList.add('flex');
+    sonidoLogro();
+  }, 400);
+  guardar();
+}
+
+function continuarJuego() {
+  const guardado = cargar();
+  if (guardado) {
+    estado = guardado;
+    document.getElementById('pantalla-inicio').classList.add('hidden');
+    document.getElementById('pantalla-juego').classList.remove('hidden');
+    renderTodo();
+  }
+}
+
+function reiniciarTodo() {
+  if (confirm('¿Empezar de nuevo? Perderás tu progreso actual.')) {
+    borrar();
+    estado = JSON.parse(JSON.stringify(estadoInicial));
+    document.getElementById('pantalla-final').classList.add('hidden');
+    document.getElementById('pantalla-juego').classList.add('hidden');
+    document.getElementById('pantalla-personalizacion').classList.add('hidden');
+    document.getElementById('pantalla-inicio').classList.remove('hidden');
+    document.getElementById('boton-continuar').classList.add('hidden');
+  }
+}
+
+// ============== RENDER ==============
+function renderTodo() {
+  renderHud();
+  renderMercado();
+  renderInversiones();
+  renderTrabajos();
+  renderLogros();
+  renderBanco();
+}
+
+function renderHud() {
+  // Badge del jugador
+  if (estado.nombreJugador) {
+    document.getElementById('badge-nombre').textContent = estado.nombreJugador;
+    document.getElementById('badge-avatar').textContent = estado.avatarJugador || '🌙';
+  }
+
+  document.getElementById('hud-dinero').textContent = '$' + estado.dinero;
+  document.getElementById('hud-banco').textContent = '$' + estado.banco;
+  const totalInv = estado.inversiones.reduce((s,i) => s + i.monto, 0);
+  document.getElementById('hud-inversion').textContent = '$' + totalInv;
+  document.getElementById('hud-deuda').textContent = '$' + estado.deuda;
+  document.getElementById('hud-dia').textContent = estado.dia + '/' + estado.diasMaximos;
+
+  document.getElementById('barra-salud').style.width = estado.salud + '%';
+  document.getElementById('barra-felicidad').style.width = estado.felicidad + '%';
+  document.getElementById('barra-estudios').style.width = estado.estudios + '%';
+  document.getElementById('txt-salud').textContent = Math.round(estado.salud) + '%';
+  document.getElementById('txt-felicidad').textContent = Math.round(estado.felicidad) + '%';
+  document.getElementById('txt-estudios').textContent = Math.round(estado.estudios) + '%';
+
+  const progresoMeta = estado.tieneBici ? 100 : Math.min((estado.dinero + estado.banco) / estado.metaBici * 100, 100);
+  document.getElementById('barra-meta').style.width = progresoMeta + '%';
+  if (estado.tieneBici) {
+    document.getElementById('txt-meta').textContent = '✅ ¡Logrado!';
+    document.getElementById('txt-meta').style.color = '#34D399';
+  } else {
+    document.getElementById('txt-meta').textContent = '$' + Math.min(estado.dinero + estado.banco, estado.metaBici) + '/$' + estado.metaBici;
+  }
+}
+
+function renderMercado() {
+  const cont = document.getElementById('lista-mercado');
+  cont.innerHTML = '';
+  itemsMercado.forEach(item => {
+    if (item.id === 'bici' && estado.tieneBici) return;
+    const card = document.createElement('div');
+    const colorBg = item.tipo === 'necesidad' ? 'bg-green-50' : (item.tipo === 'meta' ? 'bg-yellow-50' : 'bg-pink-50');
+    const colorBorde = item.tipo === 'necesidad' ? 'border-green-300' : (item.tipo === 'meta' ? 'border-yellow-400' : 'border-pink-300');
+    const tag = item.tipo === 'necesidad' ? '✓ Necesidad' : (item.tipo === 'meta' ? '🎯 META' : '💖 Deseo');
+    card.className = `item-tienda ${colorBg} ${colorBorde} rounded-2xl p-3 text-center`;
+    card.innerHTML = `
+      <div class="text-5xl mb-1">${item.emoji}</div>
+      <div class="font-bold text-sm">${item.nombre}</div>
+      <div class="text-xs text-gray-500 mb-1">${tag}</div>
+      <div class="badge-precio">$${item.precio}</div>
+      <button onclick="comprarItem('${item.id}')" class="btn-pop mt-2 w-full text-white text-sm font-bold py-2 rounded-xl ${estado.dinero >= item.precio ? '' : 'opacity-50 cursor-not-allowed'}" style="background: var(--secundario)" ${estado.dinero >= item.precio ? '' : 'disabled'}>
+        Comprar
+      </button>
+    `;
+    cont.appendChild(card);
+  });
+}
+
+function renderBanco() {
+  document.getElementById('banco-monto').textContent = '$' + estado.banco;
+  document.getElementById('deuda-monto').textContent = '$' + estado.deuda;
+  const cajaDeuda = document.getElementById('caja-deuda');
+  if (estado.deuda > 0) {
+    cajaDeuda.className = 'deuda-warning rounded-2xl p-4 text-center';
+    cajaDeuda.querySelector('div:last-child').textContent = '¡Págala pronto!';
+    document.getElementById('deuda-monto').classList.remove('text-gray-500');
+    document.getElementById('btn-pagar-deuda').classList.remove('hidden');
+    document.getElementById('btn-pagar-deuda').textContent = `💳 Pagar deuda completa ($${estado.deuda})`;
+  } else {
+    cajaDeuda.className = 'bg-gray-200 rounded-2xl p-4 text-center';
+    document.getElementById('btn-pagar-deuda').classList.add('hidden');
+  }
+  const diasParaInteres = estado.proxInteres - estado.dia;
+  document.getElementById('banco-prox').textContent = diasParaInteres > 0 ? `Próximo interés en ${diasParaInteres} día(s)` : '¡Hoy hay interés!';
+}
+
+function renderInversiones() {
+  const cont = document.getElementById('lista-inversiones');
+  cont.innerHTML = '';
+  inversionesDisponibles.forEach(inv => {
+    const card = document.createElement('div');
+    card.className = 'rounded-2xl p-4 border-2';
+    card.style.borderColor = inv.color;
+    card.style.background = inv.color + '15';
+    card.innerHTML = `
+      <div class="text-center">
+        <div class="text-5xl mb-2">${inv.emoji}</div>
+        <div class="font-bold">${inv.nombre}</div>
+        <div class="text-xs text-gray-600 mb-2">${inv.descripcion}</div>
+        <div class="text-xs mb-3"><b>Mínimo:</b> $${inv.minimo}</div>
+        <div class="grid grid-cols-3 gap-1 mb-2">
+          <button onclick="invertir('${inv.id}', ${inv.minimo})" class="btn-pop text-white text-xs font-bold py-2 rounded-lg" style="background:${inv.color}">$${inv.minimo}</button>
+          <button onclick="invertir('${inv.id}', ${inv.minimo*2})" class="btn-pop text-white text-xs font-bold py-2 rounded-lg" style="background:${inv.color}">$${inv.minimo*2}</button>
+          <button onclick="invertir('${inv.id}', ${inv.minimo*4})" class="btn-pop text-white text-xs font-bold py-2 rounded-lg" style="background:${inv.color}">$${inv.minimo*4}</button>
+        </div>
+      </div>
+    `;
+    cont.appendChild(card);
+  });
+
+  const misCont = document.getElementById('lista-mis-inversiones');
+  if (estado.inversiones.length > 0) {
+    document.getElementById('mis-inversiones').classList.remove('hidden');
+    misCont.innerHTML = '';
+    estado.inversiones.forEach((inv, idx) => {
+      const tipo = inversionesDisponibles.find(x => x.id === inv.tipo);
+      const diasRestantes = inv.diaMaduracion - estado.dia;
+      const div = document.createElement('div');
+      div.className = 'bg-white rounded-xl p-3 border-2';
+      div.style.borderColor = tipo.color;
+      const progreso = Math.min(100, ((tipo.diasMaduracion - Math.max(0, diasRestantes)) / tipo.diasMaduracion) * 100);
+      div.innerHTML = `
+        <div class="flex items-center gap-3">
+          <div class="text-3xl ${diasRestantes <= 0 ? 'planta-crece' : ''}">${tipo.emoji}</div>
+          <div class="flex-1">
+            <div class="text-sm font-bold">${tipo.nombre}: $${inv.monto}</div>
+            <div class="text-xs text-gray-500 mb-1">${diasRestantes > 0 ? `🌱 ${diasRestantes} día(s) más` : '✨ ¡Listo para cosechar!'}</div>
+            <div class="barra-progreso" style="height:8px"><div class="barra-relleno" style="width:${progreso}%; background:${tipo.color}"></div></div>
+          </div>
+          ${diasRestantes <= 0 ? `<button onclick="cosechar(${idx})" class="btn-pop text-white text-xs font-bold py-2 px-3 rounded-lg" style="background:${tipo.color}">🎉 Cosechar</button>` : ''}
+        </div>
+      `;
+      misCont.appendChild(div);
+    });
+  } else {
+    document.getElementById('mis-inversiones').classList.add('hidden');
+  }
+}
+
+function renderTrabajos() {
+  const cont = document.getElementById('lista-trabajos');
+  const msg = document.getElementById('msg-trabajos');
+  if (estado.trabajosHechosHoy) {
+    cont.classList.add('hidden');
+    msg.classList.remove('hidden');
+    return;
+  }
+  cont.classList.remove('hidden');
+  msg.classList.add('hidden');
+  cont.innerHTML = '';
+  trabajitosDisponibles.forEach(t => {
+    const card = document.createElement('div');
+    card.className = 'bg-green-50 rounded-2xl p-4 border-2 border-green-200 cursor-pointer hover:bg-green-100 transition';
+    card.onclick = () => iniciarTrabajito(t.id);
+    card.innerHTML = `
+      <div class="flex items-center gap-3">
+        <div class="text-5xl">${t.emoji}</div>
+        <div class="flex-1">
+          <div class="font-bold">${t.nombre}</div>
+          <div class="text-xs text-gray-600">${t.descripcion}</div>
+          <div class="flex gap-2 mt-1 text-xs">
+            <span class="bg-green-200 px-2 py-1 rounded-full">+$${t.pago}</span>
+            <span class="bg-red-100 px-2 py-1 rounded-full">-${t.costoSalud}❤️</span>
+          </div>
+        </div>
+      </div>
+    `;
+    cont.appendChild(card);
+  });
+}
+
+function renderLogros() {
+  const cont = document.getElementById('lista-logros');
+  cont.innerHTML = '';
+  logrosLista.forEach(l => {
+    const desbloqueado = estado.logrosDesbloqueados.includes(l.id);
+    const div = document.createElement('div');
+    div.className = `rounded-2xl p-4 border-2 ${desbloqueado ? 'bg-yellow-50 border-yellow-300' : 'bg-gray-100 border-gray-200 opacity-60'}`;
+    div.innerHTML = `
+      <div class="flex items-center gap-3">
+        <div class="text-4xl ${desbloqueado ? '' : 'grayscale'}">${desbloqueado ? l.icono : '🔒'}</div>
+        <div>
+          <div class="font-bold">${l.nombre}</div>
+          <div class="text-xs text-gray-600">${l.descripcion}</div>
+        </div>
+      </div>
+    `;
+    cont.appendChild(div);
+  });
+}
+
+// ============== PESTAÑAS ==============
+function cambiarPestana(p) {
+  ['mercado','banco','inversion','trabajos','logros'].forEach(x => {
+    document.getElementById('pestana-' + x).classList.add('hidden');
+    const btn = document.getElementById('btn-' + x);
+    btn.classList.remove('pestana-activa');
+    btn.classList.add('pestana-inactiva');
+  });
+  document.getElementById('pestana-' + p).classList.remove('hidden');
+  const btnActivo = document.getElementById('btn-' + p);
+  btnActivo.classList.remove('pestana-inactiva');
+  btnActivo.classList.add('pestana-activa');
+}
+
+// ============== SONIDOS ==============
+function tocarTono(freq, dur=0.15, tipo='sine') {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = tipo;
+    osc.frequency.value = freq;
+    gain.gain.value = 0.08;
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + dur);
+  } catch(e) {}
+}
+function sonidoExito() { tocarTono(523, 0.1); setTimeout(() => tocarTono(784, 0.15), 100); }
+function sonidoMoneda() { tocarTono(880, 0.05); setTimeout(() => tocarTono(1047, 0.08), 60); }
+function sonidoError() { tocarTono(220, 0.15, 'square'); }
+function sonidoLogro() { [523,659,784,1047].forEach((f,i) => setTimeout(() => tocarTono(f, 0.12), i*80)); }
+
+// ============== EFECTOS VISUALES ==============
+function mostrarMonedaFlotante(texto, color='#34D399', x=null, y=null) {
+  const m = document.createElement('div');
+  m.className = 'moneda-flotante';
+  m.textContent = texto;
+  m.style.color = color;
+  m.style.left = (x !== null ? x : window.innerWidth / 2 - 30) + 'px';
+  m.style.top = (y !== null ? y : window.innerHeight / 2) + 'px';
+  document.body.appendChild(m);
+  setTimeout(() => m.remove(), 1500);
+}
+
+function mostrarToast(icono, titulo, color='#FFD93D') {
+  const t = document.createElement('div');
+  t.className = 'toast-logro';
+  t.innerHTML = `<div class="text-4xl">${icono}</div><div><div class="text-xs opacity-80">¡Logro desbloqueado!</div><div class="text-base">${titulo}</div></div>`;
+  document.body.appendChild(t);
+  setTimeout(() => t.classList.add('visible'), 50);
+  setTimeout(() => t.classList.remove('visible'), 3500);
+  setTimeout(() => t.remove(), 4000);
+}
+
+function desbloquearLogro(id) {
+  if (estado.logrosDesbloqueados.includes(id)) return;
+  estado.logrosDesbloqueados.push(id);
+  const l = logrosLista.find(x => x.id === id);
+  if (l) {
+    mostrarToast(l.icono, l.nombre);
+    sonidoLogro();
+  }
+}
+
+// ============== ACCIONES MERCADO ==============
+function comprarItem(id) {
+  const item = itemsMercado.find(i => i.id === id);
+  if (!item) return;
+  if (estado.dinero < item.precio) {
+    sonidoError();
+    return;
+  }
+  estado.dinero -= item.precio;
+  if (item.efecto.salud) estado.salud = Math.min(100, Math.max(0, estado.salud + item.efecto.salud));
+  if (item.efecto.felicidad) estado.felicidad = Math.min(100, Math.max(0, estado.felicidad + item.efecto.felicidad));
+  if (item.efecto.estudios) estado.estudios = Math.min(100, Math.max(0, estado.estudios + item.efecto.estudios));
+
+  if (item.tipo === 'necesidad') estado.comprasNecesidades++;
+  if (item.tipo === 'deseo') estado.comprasDeseos++;
+  if (item.id === 'bici') {
+    estado.tieneBici = true;
+    desbloquearLogro('meta-cumplida');
+    mostrarMonedaFlotante('🚲 ¡META!', '#FF6B6B');
+  } else if (item.tipo === 'necesidad') {
+    if (estado.comprasNecesidades >= 5) desbloquearLogro('comprador-listo');
+  }
+
+  sonidoMoneda();
+  mostrarMonedaFlotante('-$' + item.precio, '#FF6B6B');
+  renderTodo();
+  guardar();
+}
+
+// ============== ACCIONES BANCO ==============
+function depositar(monto) {
+  if (estado.dinero < monto) { sonidoError(); return; }
+  estado.dinero -= monto;
+  estado.banco += monto;
+  if (estado.banco >= monto && estado.logrosDesbloqueados.indexOf('primer-ahorro') === -1) {
+    desbloquearLogro('primer-ahorro');
+  }
+  if (estado.banco >= 300) desbloquearLogro('fondo-emergencia');
+  sonidoMoneda();
+  mostrarMonedaFlotante('🏦 +$' + monto, '#4ECDC4');
+  renderTodo();
+  guardar();
+}
+
+function depositarTodo() {
+  if (estado.dinero <= 0) { sonidoError(); return; }
+  depositar(estado.dinero);
+}
+
+function retirar(monto) {
+  if (estado.banco < monto) { sonidoError(); return; }
+  estado.banco -= monto;
+  estado.dinero += monto;
+  sonidoMoneda();
+  mostrarMonedaFlotante('💰 +$' + monto, '#FFD93D');
+  renderTodo();
+  guardar();
+}
+
+function pedirPrestamo(monto) {
+  const total = Math.round(monto * 1.25);
+  if (!confirm(`¿Pedir $${monto}? Después tendrás que pagar $${total} (¡$${total - monto} más por intereses!).`)) return;
+  estado.dinero += monto;
+  estado.deuda += total;
+  estado.felicidad = Math.max(0, estado.felicidad - 5);
+  estado.estadisticas.interesPagado += (total - monto);
+  sonidoError();
+  mostrarMonedaFlotante('📉 Deuda: $' + total, '#FF6B6B');
+  renderTodo();
+  guardar();
+}
+
+function pagarDeuda() {
+  const totalDisponible = estado.dinero + estado.banco;
+  if (totalDisponible < estado.deuda) {
+    alert('No tienes suficiente dinero (en cartera + banco) para pagar toda la deuda.');
+    sonidoError();
+    return;
+  }
+  let restante = estado.deuda;
+  if (estado.dinero >= restante) {
+    estado.dinero -= restante;
+  } else {
+    restante -= estado.dinero;
+    estado.dinero = 0;
+    estado.banco -= restante;
+  }
+  estado.deuda = 0;
+  estado.felicidad = Math.min(100, estado.felicidad + 10);
+  sonidoExito();
+  mostrarMonedaFlotante('✅ ¡Sin deudas!', '#34D399');
+  renderTodo();
+  guardar();
+}
+
+// ============== INVERSIONES ==============
+function invertir(tipo, monto) {
+  if (estado.dinero < monto) { sonidoError(); return; }
+  const inv = inversionesDisponibles.find(i => i.id === tipo);
+  if (!inv) return;
+  estado.dinero -= monto;
+  estado.inversiones.push({
+    tipo: tipo,
+    monto: monto,
+    diaCompra: estado.dia,
+    diaMaduracion: estado.dia + inv.diasMaduracion
+  });
+  desbloquearLogro('primer-inversion');
+  sonidoMoneda();
+  mostrarMonedaFlotante(inv.emoji + ' +$' + monto, inv.color);
+  renderTodo();
+  guardar();
+}
+
+function cosechar(idx) {
+  const inv = estado.inversiones[idx];
+  const tipo = inversionesDisponibles.find(t => t.id === inv.tipo);
+  if (!tipo) return;
+  // Rendimiento aleatorio entre min y max
+  const mult = tipo.rendimientoMin + Math.random() * (tipo.rendimientoMax - tipo.rendimientoMin);
+  const ganancia = Math.round(inv.monto * mult);
+  const diferencia = ganancia - inv.monto;
+  estado.dinero += ganancia;
+  if (diferencia > 0) {
+    estado.estadisticas.gananciasInversion += diferencia;
+    desbloquearLogro('cosecha');
+    sonidoLogro();
+    mostrarMonedaFlotante('🎉 +$' + diferencia, tipo.color);
+  } else {
+    estado.estadisticas.perdidasInversion += Math.abs(diferencia);
+    sonidoError();
+    mostrarMonedaFlotante('😢 ' + diferencia, '#FF6B6B');
+  }
+  estado.inversiones.splice(idx, 1);
+  renderTodo();
+  guardar();
+}
+
+// ============== TRABAJITOS ==============
+let trabajoActual = null;
+let progresoTrabajo = 0;
+let metaTrabajo = 5;
+
+function iniciarTrabajito(id) {
+  const t = trabajitosDisponibles.find(x => x.id === id);
+  if (!t) return;
+  trabajoActual = t;
+  progresoTrabajo = 0;
+  metaTrabajo = 5;
+  document.getElementById('trabajito-titulo').textContent = t.emoji + ' ' + t.nombre;
+  document.getElementById('trabajito-instr').textContent = t.descripcion + ' Necesitas ' + metaTrabajo + ' clics.';
+  renderJuegoTrabajo();
+  document.getElementById('modal-trabajito').classList.remove('hidden');
+  document.getElementById('modal-trabajito').classList.add('flex');
+}
+
+function renderJuegoTrabajo() {
+  const cont = document.getElementById('trabajito-juego');
+  cont.innerHTML = '';
+  // Generar 3 botones aleatoriamente posicionados con el emoji
+  for (let i = 0; i < 3; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'btn-pop text-5xl bg-yellow-300 rounded-full w-16 h-16 absolute hover:bg-yellow-400';
+    btn.style.left = (10 + Math.random() * 80) + '%';
+    btn.style.top = (10 + Math.random() * 80) + '%';
+    btn.textContent = trabajoActual.emoji;
+    btn.onclick = () => clickTrabajo(btn);
+    cont.appendChild(btn);
+  }
+  cont.style.position = 'relative';
+  document.getElementById('trabajito-progreso').textContent = `Progreso: ${progresoTrabajo}/${metaTrabajo}`;
+}
+
+function clickTrabajo(btn) {
+  progresoTrabajo++;
+  sonidoMoneda();
+  btn.classList.add('pop-anim');
+  // Reposicionar
+  setTimeout(() => {
+    btn.style.left = (10 + Math.random() * 80) + '%';
+    btn.style.top = (10 + Math.random() * 80) + '%';
+    btn.classList.remove('pop-anim');
+  }, 200);
+
+  document.getElementById('trabajito-progreso').textContent = `Progreso: ${progresoTrabajo}/${metaTrabajo}`;
+  if (progresoTrabajo >= metaTrabajo) {
+    completarTrabajito();
+  }
+}
+
+function completarTrabajito() {
+  const t = trabajoActual;
+  estado.dinero += t.pago;
+  estado.salud = Math.max(0, estado.salud - t.costoSalud);
+  estado.estadisticas.dineroTrabajos += t.pago;
+  estado.trabajosHechosHoy = true;
+  estado.ultimoDiaTrabajo = estado.dia;
+
+  const trabajosTotales = (estado.estadisticas.trabajosCompletados || 0) + 1;
+  estado.estadisticas.trabajosCompletados = trabajosTotales;
+  if (trabajosTotales >= 3) desbloquearLogro('trabajador');
+
+  cerrarTrabajito();
+  sonidoLogro();
+  mostrarMonedaFlotante('💼 +$' + t.pago, '#34D399');
+
+  // Modal de éxito
+  document.getElementById('evento-icono').textContent = '🎉';
+  document.getElementById('evento-titulo').textContent = '¡Buen trabajo!';
+  document.getElementById('evento-mensaje').textContent = `Ganaste $${t.pago} ayudando con: ${t.nombre}. ¡Sigue así!`;
+  document.getElementById('evento-resultado').classList.add('hidden');
+  document.getElementById('modal-evento').classList.remove('hidden');
+  document.getElementById('modal-evento').classList.add('flex');
+
+  renderTodo();
+  guardar();
+}
+
+function cerrarTrabajito() {
+  document.getElementById('modal-trabajito').classList.add('hidden');
+  document.getElementById('modal-trabajito').classList.remove('flex');
+  trabajoActual = null;
+}
+
+// ============== AVANZAR DÍA ==============
+function avanzarDia() {
+  estado.dia++;
+
+  // Restar barras: cada día baja un poquito por vivir
+  estado.salud = Math.max(0, estado.salud - 4);
+  estado.felicidad = Math.max(0, estado.felicidad - 3);
+  estado.estudios = Math.max(0, estado.estudios - 5);
+
+  estado.trabajosHechosHoy = false;
+
+  // Interés bancario cada 5 días
+  if (estado.dia >= estado.proxInteres && estado.banco > 0) {
+    const interes = Math.round(estado.banco * 0.06);
+    estado.banco += interes;
+    estado.estadisticas.interesGanado += interes;
+    estado.proxInteres = estado.dia + 5;
+    setTimeout(() => {
+      mostrarMonedaFlotante('🏦 +$' + interes + ' interés!', '#34D399');
+      sonidoLogro();
+    }, 300);
+  } else if (estado.dia >= estado.proxInteres) {
+    estado.proxInteres = estado.dia + 5;
+  }
+
+  // Eventos aleatorios
+  const r = Math.random();
+  if (r < 0.30 && estado.dia > 1 && estado.dia < estado.diasMaximos) {
+    // 30% emergencia
+    setTimeout(() => mostrarEventoEmergencia(), 500);
+  } else if (r < 0.45 && estado.dia > 1 && estado.dia < estado.diasMaximos) {
+    // 15% evento bueno
+    setTimeout(() => mostrarEventoBueno(), 500);
+  }
+
+  // Si juego termina
+  if (estado.dia > estado.diasMaximos) {
+    setTimeout(() => mostrarFinal(), 800);
+    return;
+  }
+
+  renderTodo();
+  guardar();
+}
+
+function mostrarEventoEmergencia() {
+  const ev = eventosEmergencia[Math.floor(Math.random() * eventosEmergencia.length)];
+  document.getElementById('evento-icono').textContent = ev.icono;
+  document.getElementById('evento-titulo').textContent = ev.titulo;
+  document.getElementById('evento-mensaje').textContent = ev.mensaje;
+
+  const totalDisponible = estado.dinero + estado.banco;
+  const tieneFondo = estado.banco >= 300;
+
+  const resultadoDiv = document.getElementById('evento-resultado');
+  resultadoDiv.classList.remove('hidden');
+
+  if (totalDisponible >= ev.costo && tieneFondo) {
+    // Tiene fondo de emergencia: paga sin problemas
+    let restante = ev.costo;
+    if (estado.banco >= restante) {
+      estado.banco -= restante;
+    } else {
+      restante -= estado.banco;
+      estado.banco = 0;
+      estado.dinero -= restante;
+    }
+    estado.emergenciasResueltas++;
+    desbloquearLogro('emergencia-superada');
+    resultadoDiv.innerHTML = `<div class="text-3xl mb-2">🛡️✨</div><b>¡Tu fondo de emergencia te salvó!</b><br><span class="text-sm">Pagaste $${ev.costo} sin problemas</span>`;
+    resultadoDiv.style.background = '#D1FAE5';
+    sonidoExito();
+  } else if (totalDisponible >= ev.costo) {
+    // Paga pero le duele
+    let restante = ev.costo;
+    if (estado.dinero >= restante) {
+      estado.dinero -= restante;
+    } else {
+      restante -= estado.dinero;
+      estado.dinero = 0;
+      estado.banco = Math.max(0, estado.banco - restante);
+    }
+    estado.felicidad = Math.max(0, estado.felicidad - 10);
+    resultadoDiv.innerHTML = `<div class="text-3xl mb-2">😟</div><b>Pagaste, pero fue duro</b><br><span class="text-sm">Pagaste $${ev.costo}. Sin fondo de emergencia, te estresaste mucho.</span>`;
+    resultadoDiv.style.background = '#FEF3C7';
+    sonidoError();
+  } else {
+    // No puede pagar: gran penalización
+    estado.salud = Math.max(0, estado.salud - 25);
+    estado.felicidad = Math.max(0, estado.felicidad - 25);
+    estado.deuda += Math.round(ev.costo * 1.25);
+    estado.dinero = Math.max(0, estado.dinero);
+    estado.banco = Math.max(0, estado.banco);
+    estado.emergenciasFracasadas++;
+    resultadoDiv.innerHTML = `<div class="text-3xl mb-2">😭</div><b>¡No tenías dinero!</b><br><span class="text-sm">Pediste un préstamo de emergencia: $${Math.round(ev.costo*1.25)} en deuda. Perdiste salud y felicidad.</span>`;
+    resultadoDiv.style.background = '#FEE2E2';
+    sonidoError();
+  }
+
+  document.getElementById('modal-evento').classList.remove('hidden');
+  document.getElementById('modal-evento').classList.add('flex');
+  renderTodo();
+}
+
+function mostrarEventoBueno() {
+  const ev = eventosBuenos[Math.floor(Math.random() * eventosBuenos.length)];
+  estado.dinero += ev.bonus;
+  document.getElementById('evento-icono').textContent = ev.icono;
+  document.getElementById('evento-titulo').textContent = ev.titulo;
+  document.getElementById('evento-mensaje').textContent = ev.mensaje;
+  const resultadoDiv = document.getElementById('evento-resultado');
+  resultadoDiv.classList.remove('hidden');
+  resultadoDiv.innerHTML = `<div class="text-3xl mb-2">💰✨</div><b>+$${ev.bonus}</b>`;
+  resultadoDiv.style.background = '#D1FAE5';
+  document.getElementById('modal-evento').classList.remove('hidden');
+  document.getElementById('modal-evento').classList.add('flex');
+  sonidoLogro();
+  renderTodo();
+}
+
+function cerrarModalEvento() {
+  document.getElementById('modal-evento').classList.add('hidden');
+  document.getElementById('modal-evento').classList.remove('flex');
+  document.getElementById('evento-resultado').classList.add('hidden');
+}
+
+// ============== FIN DEL JUEGO ==============
+function mostrarFinal() {
+  // Cosechar inversiones pendientes con multiplicador parcial
+  estado.inversiones.forEach(inv => {
+    const tipo = inversionesDisponibles.find(t => t.id === inv.tipo);
+    if (tipo) {
+      // Devolver al menos lo invertido
+      estado.dinero += inv.monto;
+    }
+  });
+  estado.inversiones = [];
+
+  // Patrimonio total
+  const patrimonio = estado.dinero + estado.banco - estado.deuda;
+  if (patrimonio >= 1500) desbloquearLogro('gerente');
+  if (estado.deuda === 0) desbloquearLogro('sin-deudas');
+
+  estado.juegoTerminado = true;
+  guardar();
+
+  document.getElementById('pantalla-juego').classList.add('hidden');
+  document.getElementById('pantalla-final').classList.remove('hidden');
+
+  // Personalizar el reporte con el nombre y avatar del jugador
+  const avatarEl = document.getElementById('final-avatar');
+  const saludoEl = document.getElementById('final-saludo');
+  if (estado.nombreJugador) {
+    avatarEl.textContent = estado.avatarJugador || '🎉';
+    saludoEl.innerHTML = `30 días han pasado, <b>${estado.nombreJugador}</b> ${estado.avatarJugador || ''}`;
+  }
+
+  // Calcular estrellas (1-3)
+  let estrellas = 1;
+  if (patrimonio >= 1000 && estado.salud >= 50 && estado.felicidad >= 50 && estado.estudios >= 50) estrellas = 2;
+  if (estado.tieneBici && patrimonio >= 500 && estado.deuda === 0 && estado.salud >= 60 && estado.felicidad >= 60) estrellas = 3;
+
+  // Render estrellas
+  const estCont = document.getElementById('estrellas-final');
+  estCont.innerHTML = '';
+  for (let i = 0; i < 3; i++) {
+    const s = document.createElement('span');
+    s.className = 'estrella-grande ' + (i < estrellas ? '' : 'vacia');
+    s.textContent = '⭐';
+    estCont.appendChild(s);
+    setTimeout(() => s.classList.add('aparecer'), 400 * i);
+  }
+
+  // Render números
+  const numCont = document.getElementById('resumen-numeros');
+  numCont.innerHTML = `
+    <div class="bg-yellow-100 rounded-2xl p-3 text-center">
+      <div class="text-xs text-gray-600">💰 Patrimonio total</div>
+      <div class="text-2xl font-bold" style="color: var(--primario)">$${patrimonio}</div>
+    </div>
+    <div class="bg-red-100 rounded-2xl p-3 text-center">
+      <div class="text-xs text-gray-600">❤️ Salud</div>
+      <div class="text-2xl font-bold" style="color: var(--primario)">${Math.round(estado.salud)}%</div>
+    </div>
+    <div class="bg-yellow-100 rounded-2xl p-3 text-center">
+      <div class="text-xs text-gray-600">😊 Felicidad</div>
+      <div class="text-2xl font-bold" style="color: var(--acento)">${Math.round(estado.felicidad)}%</div>
+    </div>
+    <div class="bg-blue-100 rounded-2xl p-3 text-center">
+      <div class="text-xs text-gray-600">📚 Estudios</div>
+      <div class="text-2xl font-bold" style="color: var(--secundario)">${Math.round(estado.estudios)}%</div>
+    </div>
+  `;
+
+  // Mensajes del reporte
+  const msgCont = document.getElementById('mensajes-reporte');
+  msgCont.innerHTML = '';
+  const mensajes = [];
+
+  if (estado.estadisticas.interesGanado > 0) {
+    mensajes.push({ icono: '🏦', txt: `¡Tu dinero creció en el banco! Ganaste <b>$${estado.estadisticas.interesGanado}</b> en intereses.`, color: 'bg-green-100' });
+  }
+  if (estado.estadisticas.gananciasInversion > 0) {
+    mensajes.push({ icono: '🌱', txt: `¡Tus inversiones funcionaron! Ganaste <b>$${estado.estadisticas.gananciasInversion}</b> extra.`, color: 'bg-purple-100' });
+  }
+  if (estado.estadisticas.perdidasInversion > 0) {
+    mensajes.push({ icono: '📉', txt: `Algunas inversiones perdieron <b>$${estado.estadisticas.perdidasInversion}</b>. Las inversiones tienen riesgo.`, color: 'bg-orange-100' });
+  }
+  if (estado.estadisticas.interesPagado > 0) {
+    mensajes.push({ icono: '⚠️', txt: `Las deudas te costaron <b>$${estado.estadisticas.interesPagado}</b> extra. ¡Cuidado la próxima vez!`, color: 'bg-red-100' });
+  }
+  if (estado.estadisticas.dineroTrabajos > 0) {
+    mensajes.push({ icono: '💼', txt: `Trabajaste duro y ganaste <b>$${estado.estadisticas.dineroTrabajos}</b> con tus trabajitos.`, color: 'bg-blue-100' });
+  }
+  if (estado.emergenciasResueltas > 0) {
+    mensajes.push({ icono: '🛡️', txt: `Tu fondo de emergencia te salvó <b>${estado.emergenciasResueltas} vez(ces)</b>. ¡Genio!`, color: 'bg-green-100' });
+  }
+  if (estado.emergenciasFracasadas > 0) {
+    mensajes.push({ icono: '😟', txt: `Tuviste <b>${estado.emergenciasFracasadas}</b> emergencia(s) sin fondo. Por eso es importante ahorrar.`, color: 'bg-red-100' });
+  }
+  if (estado.tieneBici) {
+    mensajes.push({ icono: '🚲', txt: `<b>¡Cumpliste tu meta!</b> Compraste la bicicleta soñada. ¡Eres un gran Gerente!`, color: 'bg-yellow-100' });
+  } else {
+    mensajes.push({ icono: '🚲', txt: `No alcanzaste a comprar la bicicleta esta vez. ¡La próxima la lograrás!`, color: 'bg-orange-100' });
+  }
+  if (estado.deuda > 0) {
+    mensajes.push({ icono: '📉', txt: `Terminaste con <b>$${estado.deuda}</b> de deuda. Las deudas son pesadas.`, color: 'bg-red-100' });
+  } else {
+    mensajes.push({ icono: '✅', txt: `¡Terminaste sin deudas! Eso es ser inteligente con el dinero.`, color: 'bg-green-100' });
+  }
+
+  mensajes.forEach(m => {
+    const div = document.createElement('div');
+    div.className = `${m.color} rounded-xl p-3 flex gap-3 items-center`;
+    div.innerHTML = `<div class="text-2xl">${m.icono}</div><div class="text-sm">${m.txt}</div>`;
+    msgCont.appendChild(div);
+  });
+
+  // 5 Lecciones clave
+  const leccionesCont = document.getElementById('lecciones-finales');
+  leccionesCont.innerHTML = `
+    <div class="flex gap-3 items-center bg-white rounded-xl p-3">
+      <div class="text-3xl">🏦</div>
+      <div class="text-sm"><b>1. El interés es magia.</b> Guardar dinero en el banco lo hace crecer solito.</div>
+    </div>
+    <div class="flex gap-3 items-center bg-white rounded-xl p-3">
+      <div class="text-3xl">🌱</div>
+      <div class="text-sm"><b>2. Invertir requiere paciencia.</b> El dinero crece más, pero hay que esperar.</div>
+    </div>
+    <div class="flex gap-3 items-center bg-white rounded-xl p-3">
+      <div class="text-3xl">⚠️</div>
+      <div class="text-sm"><b>3. Las deudas son caras.</b> Devuelves más de lo que pediste. Solo pide si es muy necesario.</div>
+    </div>
+    <div class="flex gap-3 items-center bg-white rounded-xl p-3">
+      <div class="text-3xl">🛡️</div>
+      <div class="text-sm"><b>4. El fondo de emergencia te protege.</b> Guarda al menos $300 para imprevistos.</div>
+    </div>
+    <div class="flex gap-3 items-center bg-white rounded-xl p-3">
+      <div class="text-3xl">🎯</div>
+      <div class="text-sm"><b>5. Las metas se logran ahorrando.</b> Si quieres algo grande, planea y guarda poco a poco.</div>
+    </div>
+  `;
+
+  // Puntaje
+  const puntajeFinal = Math.round(
+    patrimonio * 0.4 +
+    estado.salud * 5 +
+    estado.felicidad * 5 +
+    estado.estudios * 5 +
+    (estado.tieneBici ? 500 : 0) -
+    estado.deuda * 0.5
+  );
+  document.getElementById('puntaje-final').textContent = '🏆 ' + puntajeFinal + ' puntos';
+
+  sonidoLogro();
+  setTimeout(() => sonidoLogro(), 500);
+  setTimeout(() => sonidoLogro(), 1000);
+}
+</script>
+</body>
+</html>
